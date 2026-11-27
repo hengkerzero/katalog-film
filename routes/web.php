@@ -37,8 +37,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/films', [FilmController::class, 'index'])->name('films');
     Route::get('/films/create', [FilmController::class, 'create'])->name('films.create');
     Route::post('/films', [FilmController::class, 'store'])->name('films.store'); // store
-    Route::get('/films/{id}', [FilmController::class, 'show']);
-    Route::get('/films/{id}/edit', [FilmController::class, 'edit'])->name('films.edit');
+    Route::get('/films/{film}', [FilmController::class, 'show']);
+    Route::get('/films/{film}/edit', [FilmController::class, 'edit'])->name('films.edit');
+    Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+    Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
 
     // Route untuk menampilkan halaman tentang kami
     Route::get('/tentang-kami', [DashboardController::class, 'tentangKami'])->name('tentangKami');

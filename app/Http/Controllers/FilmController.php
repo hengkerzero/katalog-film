@@ -10,7 +10,7 @@ class FilmController extends Controller
     public function index()
     {
         return view('films.index', [
-            'filmList' => Film::all(),
+            'filmList' => Film::latest()->get(),
         ]);
     }
 
@@ -29,14 +29,33 @@ class FilmController extends Controller
         Film::create($data);
         return redirect()->route('films');
     }
-    public function edit(string $id)
+
+    public function update(Request $request, Film $film)
     {
-        return view('films.edit');
+        $data = $request->validate([
+            'judul' => ['required', 'max:255'],
+            'deskripsi' => ['required', 'max:255'],
+        ]);
+
+        $film->update($data);
+        return redirect()->route('films');
+    }
+    public function edit(Film $film)
+    {
+        return view('films.edit', [
+            'film' => $film,
+        ]);
     }
 
-    public function show(string $id)
+    public function show(Film $film)
     {
-        return 'Detail film '.$id;
+        //return 'Detail film '.$id;
+    }
+
+    public function destroy(Film $film)
+    {
+        $film->delete();
+        return redirect()->route('films');
     }
 
 }
